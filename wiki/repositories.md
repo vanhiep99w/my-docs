@@ -2,7 +2,7 @@
 
 ## Pham vi va ownership
 
-Root `my-docs/` hiện là repo Git `vanhiep99w/my-docs` tập hợp checkout qua submodule tracking `main`; không có `package.json` hoặc npm workspace manifest. Khi khởi tạo Wiki, root chưa có Git; cấu trúc đã thay đổi khi thiết lập commit/push và sync. Có **26 repo con** có `.git` riêng: 24 site học tập, landing `docs` và package `docs-kit`. Mỗi site có package/lockfile/config và lifecycle riêng; đây không phải một Next app chứa 24 modules.
+Root `my-docs/` hiện là repo Git `vanhiep99w/my-docs` tập hợp checkout qua submodule tracking `main`; không có `package.json` hoặc npm workspace manifest. Khi khởi tạo Wiki, root chưa có Git; cấu trúc đã thay đổi khi thiết lập commit/push và sync. Các repo con gồm **25 site học tập**, landing `docs`, package `docs-kit` và repo demo `example-learn`. Mỗi site có package/lockfile/config và lifecycle riêng.
 
 Theo mô hình tác giả cung cấp, mỗi doc tương ứng một GitHub repository và các site dùng Cloudflare. Bằng chứng local xác nhận checkout độc lập, static-export configs và URLs trong landing; không xác minh quyền sở hữu remote, trạng thái GitHub hoặc dashboard Cloudflare. Code repo con commit/push trong repo đó trước; root commit Wiki/shared skills và pointer submodule, không thay thế commit code repo con.
 
@@ -47,6 +47,7 @@ Mỗi dòng dựa trên `<repo>/package.json`, `next.config.*`, loader tại `li
 | `jmm` | Java Memory Model | `/` | `content/docs/jmm` | `dist` | <https://jmm-ahk.pages.dev> |
 | `jwt-learn` | JWT/auth/crypto, security/lifecycle/case studies | `/` | `content/docs` | `dist` | <https://jwt-learn.pages.dev/> |
 | `react-learn` | React internals, rerender optimization/patterns | `/` | `content/docs` | `dist` | <https://react-learn-awm.pages.dev/> |
+| [`flutter-learn`](https://github.com/vanhiep99w/flutter-learn) | Dart, Flutter SDK, widget, state, dữ liệu và phát hành | `/docs` | `content/docs` | `dist` | Chưa thêm; chưa deploy |
 | `js-learn` | JS/TS, closures/prototypes, async/modules | `/` | `content/docs` | `dist` | <https://js-learn.pages.dev/> |
 | `angular-learn` | Angular components/reactivity/routing/testing | `/docs` | `content/docs` | `dist` | <https://angular-learn.pages.dev/> |
 | `rxjs-learn` | Observables/operators/schedulers/testing | `/docs` | `content/docs` | `out` | <https://rxjs-learn.pages.dev/docs/> |
@@ -68,6 +69,7 @@ Các publishing site pin cùng bộ stable trong manifest và npm lockfile. Poli
 | `aws-learn` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | — |
 | `docker-learn` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | — |
 | `elk-learn` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | — |
+| `flutter-learn` | `16.4.6` | `19.3.1` | `16.17.5` / `15.4.7` | `0.12.0` |
 | `github-actions-learn` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | — |
 | `graphql-learn` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | — |
 | `interview-question` | `16.4.2` | `19.3.1` | `16.17.5` / `15.4.7` | `^0.9.0` |

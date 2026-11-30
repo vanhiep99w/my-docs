@@ -1,6 +1,6 @@
 # My Docs
 
-Tập hợp 24 repo tài liệu tiếng Việt, landing [`docs`](https://tbh-docs.pages.dev/) và component package `docs-kit`. Repo `example-learn` chứa các app demo đa framework, build chung thành một Cloudflare Pages site để các bài docs nhúng qua iframe. Mỗi repo con là **Git submodule theo nhánh `main`**; root quản lý skill chung, Wiki và commit pointer của từng repo.
+Tập hợp 25 repo tài liệu tiếng Việt, landing [`docs`](https://tbh-docs.pages.dev/) và component package `docs-kit`. Repo `example-learn` chứa các app demo đa framework, build chung thành một Cloudflare Pages site để các bài docs nhúng qua iframe. Mỗi repo con là **Git submodule theo nhánh `main`**; root quản lý skill chung, Wiki và commit pointer của từng repo.
 
 ## Clone và đồng bộ
 
@@ -58,7 +58,7 @@ Các site Next.js dùng cùng bản **stable**, pin chính xác trong `package.j
 | Fumadocs core / UI / base-ui | `16.17.5` |
 | Fumadocs MDX | `15.4.7` |
 | @types/react / @types/react-dom | `19.3.0` |
-| @vanhiep99w/docs-kit (17 site đang tích hợp) | `0.12.0` |
+| @vanhiep99w/docs-kit (18 site đang tích hợp) | `0.12.0` |
 
 Nguồn policy là [`stack-versions.json`](stack-versions.json). Kiểm tra offline sau khi init submodules:
 
@@ -66,9 +66,9 @@ Nguồn policy là [`stack-versions.json`](stack-versions.json). Kiểm tra offl
 python3 scripts/check-stack.py
 ```
 
-Checker yêu cầu docs-kit ở 17 site đã tích hợp (danh sách `DOCS_KIT_SITES` trong checker); không tự thêm package vào site chưa dùng. Theo pin mặc định, manifest khai báo `0.12.0` hoặc `^0.12.0`, lockfile phải resolve đúng `0.12.0`.
+Checker yêu cầu docs-kit ở 18 site đã tích hợp (danh sách `DOCS_KIT_SITES` trong checker); không tự thêm package vào site chưa dùng. Theo pin mặc định, manifest khai báo `0.12.0` hoặc `^0.12.0`, lockfile phải resolve đúng `0.12.0`.
 
-Toàn bộ 17 consumer đã nâng docs-kit **0.12.0**, gồm Example Explorer và D2 Request Flow; `siteOverrides` hiện rỗng, không còn ngoại lệ riêng cho `micro-frontend-learn`. Checker vẫn hỗ trợ ngoại lệ rollout có phạm vi rõ và bắt manifest/lockfile khớp chính xác version của từng site; không dùng range để che giấu bản cũ. Site chưa tích hợp không tự được thêm package/plugin/component.
+Cả 18 consumer dùng docs-kit **0.12.0**, bản có Example Explorer và D2 Request Flow; `siteOverrides` hiện rỗng, không còn ngoại lệ riêng cho `micro-frontend-learn`. Checker vẫn hỗ trợ ngoại lệ rollout có phạm vi rõ và bắt manifest/lockfile khớp chính xác version của từng site; không dùng range để che giấu bản cũ. Site chưa tích hợp không tự được thêm package/plugin/component.
 
 Checker không cài package hoặc tự sửa repo. Khi nâng tiếp: xác minh `npm view <package>@latest version peerDependencies engines`, cập nhật policy + manifests + lockfiles ở các repo có dependency đó, giữ nguyên biến thể UI (Radix hoặc alias `@fumadocs/base-ui`), rồi chạy focused checks/build từng repo. Không dùng canary/RC hay `--force`/`--legacy-peer-deps` để bỏ qua incompatibility. Commit/push con trước và sync root theo quy trình bên trên.
 

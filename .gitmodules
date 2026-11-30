@@ -131,3 +131,7 @@
 	path = example-learn
 	url = https://github.com/vanhiep99w/example-learn.git
 	branch = main
+[submodule "flutter-learn"]
+	path = flutter-learn
+	url = https://github.com/vanhiep99w/flutter-learn.git
+	branch = main

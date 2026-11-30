@@ -13,7 +13,7 @@ DOCS_KIT = "@vanhiep99w/docs-kit"
 SITE_PACKAGES = ("next", "react", "react-dom", "fumadocs-core", "fumadocs-ui", "fumadocs-mdx", DOCS_KIT)
 # Only sites already integrated with docs-kit; do not add it to unrelated sites.
 DOCS_KIT_SITES = frozenset({
-    "angular-learn", "elk-learn", "graphql-learn", "interview-question",
+    "angular-learn", "elk-learn", "flutter-learn", "graphql-learn", "interview-question",
     "java-learn", "jenkins-learn", "jmm", "js-learn", "k8s-learn",
     "kafka-learn", "micro-frontend-learn", "microservice-learn", "multi-tenant",
     "react-learn", "redis-learn", "sql", "system-design-practice",

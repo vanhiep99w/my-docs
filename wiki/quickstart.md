@@ -2,7 +2,7 @@
 
 ## Muc dich va ranh gioi
 
-`my-docs/` tập hợp các repo tài liệu kỹ thuật tiếng Việt của tác giả: **24 site học tập**, landing **`docs/`** tại <https://tbh-docs.pages.dev/> và package component dùng chung **`docs-kit/`**. Mỗi repo con có Git/lifecycle riêng; root hiện là Git repo `my-docs` quản lý các repo con bằng submodule theo `main`, không phải npm workspace. Wiki này phục vụ người bảo trì và coding agent, không thay thế bài học.
+`my-docs/` tập hợp các repo tài liệu kỹ thuật tiếng Việt của tác giả: **25 site học tập**, landing **`docs/`** tại <https://tbh-docs.pages.dev/> và package component dùng chung **`docs-kit/`**. Mỗi repo con có Git/lifecycle riêng; root hiện là Git repo `my-docs` quản lý các repo con bằng submodule theo `main`, không phải npm workspace. Wiki này phục vụ người bảo trì và coding agent, không thay thế bài học.
 
 Stack publishing được pin chung trong `stack-versions.json`: Next.js + React + Fumadocs, deploy Cloudflare; kiểm tra manifest/lockfile bằng `python3 scripts/check-stack.py`. Landing là HTML tĩnh và chưa phải mọi site dùng docs-kit. AWS Questions có Pages Functions + D1, không chỉ static export.
 
