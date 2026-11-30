@@ -11,7 +11,7 @@ Theo mô hình tác giả cung cấp, mỗi doc tương ứng một GitHub repos
 ```text
 Người đọc
  └─ docs/index.html (landing HTML tĩnh)
-     ├─ outbound links → 24 site docs độc lập
+     ├─ outbound links → 25 site docs độc lập
      └─ AWS Questions → aws-learn /practice/ → Pages Functions → D1
 
 Tác giả / build từng site
@@ -47,7 +47,7 @@ Mỗi dòng dựa trên `<repo>/package.json`, `next.config.*`, loader tại `li
 | `jmm` | Java Memory Model | `/` | `content/docs/jmm` | `dist` | <https://jmm-ahk.pages.dev> |
 | `jwt-learn` | JWT/auth/crypto, security/lifecycle/case studies | `/` | `content/docs` | `dist` | <https://jwt-learn.pages.dev/> |
 | `react-learn` | React internals, rerender optimization/patterns | `/` | `content/docs` | `dist` | <https://react-learn-awm.pages.dev/> |
-| [`flutter-learn`](https://github.com/vanhiep99w/flutter-learn) | Dart, Flutter SDK, widget, state, dữ liệu và phát hành | `/docs` | `content/docs` | `dist` | Chưa thêm; chưa deploy |
+| [`flutter-learn`](https://github.com/vanhiep99w/flutter-learn) | Dart, Flutter SDK, widget, state, dữ liệu và phát hành | `/docs` | `content/docs` | `dist` | <https://flutter-learn.pages.dev/docs/> |
 | `js-learn` | JS/TS, closures/prototypes, async/modules | `/` | `content/docs` | `dist` | <https://js-learn.pages.dev/> |
 | `angular-learn` | Angular components/reactivity/routing/testing | `/docs` | `content/docs` | `dist` | <https://angular-learn.pages.dev/> |
 | `rxjs-learn` | Observables/operators/schedulers/testing | `/docs` | `content/docs` | `out` | <https://rxjs-learn.pages.dev/docs/> |
@@ -55,7 +55,7 @@ Mỗi dòng dựa trên `<repo>/package.json`, `next.config.*`, loader tại `li
 | `interview-question` | Behavioral/Java/web/database/security/system design | `/` | `content/docs` + source labs | `dist` | <https://interview-question.pages.dev> |
 | `system-design-practice` | URL shortener, pastebin, chat, feed, rate limiter | `/` | Năm MD root | `dist` | <https://system-design-practice.pages.dev> |
 
-Mục thứ 25 trên landing là <https://aws-learn.pages.dev/practice/> cùng repo AWS. `github-actions-learn`, `mongodb-learn`, `elk-learn` **đã có** ở checkout hiện tại; không dùng kết luận “thiếu ba folder” của lần so sánh trước khi chúng xuất hiện.
+Ngoài 25 site học tập, landing còn có mục <https://aws-learn.pages.dev/practice/> cùng repo AWS. `github-actions-learn`, `mongodb-learn`, `elk-learn` **đã có** ở checkout hiện tại; không dùng kết luận “thiếu ba folder” của lần so sánh trước khi chúng xuất hiện.
 
 Tên folder, tên package, Wrangler project và hostname không luôn trùng: `jmm` có package/Wrangler `jmm-learn`, `sql` có Wrangler `sql-learn`; các hostname có suffix như `-2tg`/`-by4` là dữ liệu cấu hình portal. Không tự tái tạo URL từ folder name.
 
