@@ -135,3 +135,7 @@
 	path = flutter-learn
 	url = https://github.com/vanhiep99w/flutter-learn.git
 	branch = main
+[submodule "vue-learn"]
+	path = vue-learn
+	url = https://github.com/vanhiep99w/vue-learn.git
+	branch = main
