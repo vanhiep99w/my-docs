@@ -78,6 +78,7 @@ Checker không cài package hoặc tự sửa repo. Khi nâng tiếp: xác minh 
 
 - `.agents/skills/fumadocs-project-init/SKILL.md`: khởi tạo site và curriculum.
 - `.agents/skills/fumadocs-technical-writer/SKILL.md`: viết bài bằng component `docs-kit` phù hợp; không sinh Mermaid/ASCII diagram.
+- [natural-docs](.agents/skills/natural-docs/SKILL.md): viết, biên tập và review giọng văn tài liệu kỹ thuật tiếng Việt. Ví dụ: “Dùng natural-docs viết lại phần mở đầu, giữ nguyên code và các cảnh báo.”
 - `wiki/quickstart.md`: bản đồ hệ thống, nguồn nội dung và validation theo repo.
 - `AGENTS.md`: hướng dẫn đọc có chọn lọc cho coding agent.
 
