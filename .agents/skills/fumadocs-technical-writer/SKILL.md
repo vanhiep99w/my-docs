@@ -175,7 +175,17 @@ Accurate-but-flat docs get skimmed and dropped. Write the way a good senior engi
 - **Take a stance**: say which option you'd pick by default and when you wouldn't use the thing at all. Name the common misunderstanding or trap.
 - **Prefer concrete over abstract**: a scenario, a command and its output, a worked example. Use one everyday analogy per hard concept, and say where it stops being true.
 - **Keep English technical terms as English** (cache, thread, failover, consumer group), the way Vietnamese engineers actually say them.
-- **Cut machine-sounding filler** ("Trong thế giới công nghệ ngày nay…", "đóng vai trò quan trọng", "Hãy cùng khám phá…", nominalised verbs like "thực hiện việc lưu trữ").
+- **Say each thing once, plainly, and make it checkable.** Name the version, command, config key or condition. Keep one term per concept. Let sections be as long or short as their content.
+- **Edit out what reads as machine-written.** After drafting, run the review pass in `references/writing-voice.md`. The patterns that matter most in technical docs:
+  - sentences that announce or praise without informing ("Hãy cùng khám phá…", "Điều quan trọng cần lưu ý là…", "đóng vai trò then chốt");
+  - a vague benefit clause tacked onto a fact ("…, giúp cải thiện hiệu năng và nâng cao trải nghiệm người dùng");
+  - reflex contrasts and triplets ("không chỉ… mà còn…", "nhanh, ổn định và dễ mở rộng");
+  - sections that all share one skeleton, labelled-bullet lists where a paragraph of reasoning belongs, a closing "Tóm lại…";
+  - bold for emphasis, slogan headings, emoji, em dashes used for effect;
+  - code comments that narrate the next line, `foo`/`bar` placeholder names;
+  - Vietnamese habits such as "Việc sử dụng X giúp…", "một cách hiệu quả", "thực hiện việc lưu trữ".
+
+  Fix the sentence by writing the fact it was meant to carry. Swapping in a synonym keeps the pattern.
 
 Make the voice natural through clear reasoning, concrete examples and varied sentence rhythm — not by adding personal-experience stories ("mình từng làm ở…", "theo kinh nghiệm của mình…"). Do not invent anecdotes, credentials, benchmarks or incident metrics. Use clearly hypothetical scenarios instead; preserve the user's own experience only when supplied and relevant to the requested edit. Follow the examples and final self-check in `references/writing-voice.md`.
 
@@ -199,7 +209,7 @@ Length has no cap, but *density* does — a long doc made of clear sentences is 
 **1. Gloss jargon on first use — don't chain undefined terms.**
 If a sentence needs multiple technical terms the reader may not already know (e.g. "selectivity", "planner", "heap fetch", "visibility map" in a database-internals doc), don't string them together assuming familiarity. Define each unfamiliar term in plain language the first time it appears, in the same sentence or the one right after — a short parenthetical or a one-clause definition is usually enough. Once a term has been defined, it's fine to use it freely afterward.
 - Weak: "Vì selectivity thấp, planner có thể chọn seq scan thay vì index scan để tránh heap fetch dư thừa."
-- Better: "Selectivity — tỷ lệ rows khớp điều kiện — quyết định planner (bộ phận chọn execution plan) có dùng index hay không. Nếu selectivity thấp (đa số rows đều khớp), quét tuần tự cả bảng thường rẻ hơn."
+- Better: "Selectivity (tỷ lệ rows khớp điều kiện) quyết định planner, bộ phận chọn execution plan, có dùng index hay không. Nếu selectivity thấp (đa số rows đều khớp), quét tuần tự cả bảng thường rẻ hơn."
 
 **2. One main idea per sentence — split compound sentences that stack unrelated clauses.**
 If a sentence joins three or four separate claims with commas/periods-as-connectors ("X, và Y, ngoài ra Z, tuy nhiên W..."), split it into separate sentences, one claim each. A reader should never have to hold more than one new idea in mind per sentence. This applies especially to lists of consequences/costs/trade-offs — write them as short sentences or an actual bullet list, not one run-on sentence.
@@ -218,5 +228,5 @@ Technical accuracy often requires caveats ("it depends", "not always", "in most 
 Before producing the file:
 
 - View `references/fumadocs-components.md` for exact import statements and JSX syntax for built-in components — get these right the first time rather than guessing at prop names.
-- View `references/writing-voice.md` for the voice rules, the list of machine-sounding phrases to avoid, and the per-doc-type register. Run its short self-check before saving the file.
+- View `references/writing-voice.md` for how human-written docs read, the voice rules, the review pass for machine-sounding patterns (sections A–H: wording, formula constructions, page shape, formatting, code, Vietnamese habits, chat residue), and the per-doc-type register. Run its self-check before saving the file.
 - For diagrams or technical learning examples, read only the relevant section of `references/docs-kit-components.md`, then verify the selected feature against the installed host package and canonical docs-kit source/examples.
