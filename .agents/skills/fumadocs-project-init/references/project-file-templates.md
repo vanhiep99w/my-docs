@@ -443,10 +443,10 @@ List the top-level category folder slugs in the order they should appear in the 
 ```json
 {
   "title": "Telemetry signals",
-  "pages": ["index", "traces", "spans", "sampling", "metrics", "logs"]
+  "pages": ["traces", "spans", "sampling", "metrics", "logs"]
 }
 ```
-`"index"` (or whatever the category landing page's filename is, minus extension) should usually be listed first so the category overview appears above its child pages.
+List the actual child lesson slugs directly in order. Do not include an `"index"` landing page inside every category folder unless the user explicitly requests one.
 
 ---
 
@@ -458,9 +458,8 @@ title: <SITE_TITLE>
 description: <SITE_DESCRIPTION>
 ---
 
-Tài liệu này là lộ trình học <TOPIC> theo từng phần, được tổ chức theo sidebar bên trái.
-
 ## Mục lục
+
 - [Cách sử dụng](#cách-sử-dụng)
 - [Lộ trình học](#lộ-trình-học)
 

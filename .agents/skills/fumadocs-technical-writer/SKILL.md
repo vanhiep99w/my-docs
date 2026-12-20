@@ -20,7 +20,7 @@ Inspect `../../../docs-kit/package.json`, its README and the host's **installed*
 1. **Locate the canonical source and doc type.** Identify the reader's problem, prerequisites and desired outcome. Read only the relevant template in `references/doc-structures.md`.
 2. **Plan explanations and visuals together.** For each visual, name the question it answers and select from the decision table below. Use matching icons from https://icons.d2lang.com/ whenever they accurately identify a depicted technology/service and make the diagram easier to understand. Introduce the visual in prose, then explain the decisive behavior afterward.
 3. **Verify integration before authoring.** Read the selected section of [docs-kit components](references/docs-kit-components.md). Fences need their remark plugin, emitted MDX component and CSS; Source Explorer also needs provider/generated assets/reference checks. For request playback, read [D2 flow](references/d2-flow.md). For real apps, read [live examples](references/live-examples.md): Example Explorer needs a host registry/provider, ExampleRef and CSS, while LiveDemo needs JSX registration/CSS only. Neither iframe feature needs a remark plugin. Do not guess schemas, imports or deployment URLs.
-4. **Write the actual file.** Match `.md`/`.mdx` and the host's frontmatter/heading conventions; preserve page identity, links and `meta.json` ordering. Keep technical names/code accurate and follow the voice/readability rules below.
+4. **Write the actual file.** Match `.md`/`.mdx` and the host's frontmatter/heading conventions; preserve page identity, links and `meta.json` ordering. **Do not create a per-topic/per-folder `index.md` or `index.mdx` by default** when adding a new topic or category folder — create only its `meta.json` (listing actual lesson slugs) and the requested lesson file(s), unless the user explicitly asks for a category landing page. Keep technical names/code accurate and follow the voice/readability rules below.
 5. **Validate the selected features.** Run focused descriptor/MDX checks, the host's build when permitted, and inspect export/browser behavior relevant to the change. Check light/dark, narrow screens, no-JavaScript readability and copy/source links where applicable. Report checks actually run and remaining limitations; never deploy merely to validate prose.
 
 If docs-kit or the selected feature is missing, identify the minimum dependency/plugin/component/CSS work. Make that integration only when it is in scope; otherwise ask for approval or clearly report the blocker and provide prose/tables without claiming a working diagram. **Never fall back to a Mermaid fence, Mermaid JSX component, hand-drawn ASCII/Unicode box-and-arrow diagram or screenshot of a diagram.** When migrating a legacy diagram, preserve its semantics and meaningful labels in D2 rather than copying syntax mechanically. Do not remove a renderer/dependency still used by unrelated pages.
@@ -69,11 +69,12 @@ This skill is commonly used to generate one part/section at a time within a larg
 
 - Treat each generated doc as one page in a series, not a one-off. Write it so it stands alone (a reader landing directly on this page can still follow it), but keep tone/depth/heading style consistent with a typical multi-part technical series so parts feel like they belong together.
 - If the user gives context about earlier/later parts (or you can see other files in the series), keep terminology, naming conventions, and depth consistent with them.
+- When creating a new topic folder, do not add a filler `index.md`/`index.mdx` merely because older folders in the repository have one. List the real lesson slugs directly in the folder's `meta.json`, and link to real lesson routes instead of a non-existent `/docs/<folder>/` route.
 - End-of-doc `<Cards>` linking to sibling parts in the series is a good default when a series structure is evident (see Core structure pattern).
 
 ## Table of contents (mục lục) — required at the top of every doc
 
-In addition to Fumadocs' auto-generated sidebar TOC, every doc this skill produces must include a **manual, hand-written table of contents right after the frontmatter/intro callout, before the first content section**. Use a heading + a bullet list of Markdown anchor links to each `##`/`###` section in the doc, e.g.:
+In addition to Fumadocs' auto-generated sidebar TOC, every doc this skill produces must include a **manual, hand-written table of contents immediately after the YAML frontmatter, before the first `##` content section**. Do **not** put an introductory lead-in paragraph or intro `<Callout>` between the frontmatter (`title`/`description`) and `## Mục lục` — go straight from frontmatter to `## Mục lục` to the first content section. Use a heading + a bullet list of Markdown anchor links to each `##`/`###` section in the doc, e.g.:
 
 ```mdx
 ## Mục lục
@@ -112,11 +113,8 @@ title: <Title>
 description: <One-line summary>
 ---
 
-<Callout type="info">
-  Optional: audience/prereqs/scope note.
-</Callout>
-
 ## Mục lục
+
 - [Overview](#overview)
 - [Request flow](#request-flow)
 - [Details](#details)
@@ -169,7 +167,7 @@ Don't over-componentize a short doc — a two-paragraph doc doesn't need Steps/T
 
 Accurate-but-flat docs get skimmed and dropped. Write the way a good senior engineer explains something to a teammate: same precision, human delivery. The full guide, with before/after examples, is in `references/writing-voice.md`. The core habits:
 
-- **Open with the reader's problem or a question they already have**, then introduce the concept as the answer. Don't open with a dictionary definition.
+- **Open the first content section with the reader's problem or a question they already have**, then introduce the concept as the answer. Don't open with a dictionary definition, and don't add a lead-in preamble between frontmatter and `## Mục lục`.
 - **Talk to one reader.** Default to *mình – bạn* in Vietnamese docs (match the user's existing docs if they use *chúng ta* / *tôi*), and keep the choice consistent across the doc and the series.
 - **Explain choices in connected prose**, not a sequence of bullets or isolated configs. Lead from the reader's problem to the chosen approach, show the decisive snippet, then explain why it fits, what it costs and when to choose differently. Keep bullets/tables for parallel facts, steps and lookup material; keep complete configs in validated source references when available.
 - **Take a stance**: say which option you'd pick by default and when you wouldn't use the thing at all. Name the common misunderstanding or trap.

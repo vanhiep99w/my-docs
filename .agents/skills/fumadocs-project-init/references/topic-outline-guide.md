@@ -83,4 +83,4 @@ Each page here is usually a themed set of Q&A rather than a single concept — p
 
 - Folder/file slugs: lowercase, ASCII, hyphen-separated, no diacritics (e.g. `telemetry-signals`, `du-lieu-co-ban` for "dữ liệu cơ bản") — URLs should stay clean even if the visible titles are in Vietnamese.
 - `meta.json` `title` field carries the human-readable name (with diacritics if the doc is in Vietnamese) — this is what actually renders in the sidebar.
-- Keep the category landing page filename consistent across the project — pick one convention (`index.mdx` is recommended) and use it for every category.
+- Do not create an `index.mdx` category landing page inside every folder by default; list the actual lesson slugs directly in each folder's `meta.json`. Only add per-folder `index.mdx` pages when the user explicitly asks for them.

@@ -50,9 +50,9 @@ Before scaffolding, find the topic's **real, standard icon — in its correct of
 Read `references/project-file-templates.md` for the exact file contents (package.json, next.config.ts, source.config.ts, mdx-components.tsx, components/mdx/mermaid.tsx, lib/source.ts, lib/layout.shared.ts, app/layout.tsx, app/global.css, app/docs/layout.tsx, app/docs/[[...slug]]/page.tsx, app/api/search/route.ts, public/_redirects, tsconfig.json, postcss.config). Write every one of these into the target folder — this is the latest Fumadocs App Router setup (fumadocs-mdx content source + fumadocs-ui layouts, Tailwind v4), configured for **static export to `./dist`** (Cloudflare Pages target) by default. Don't skip `app/api/search/route.ts` or `public/_redirects` — a project missing the search route will have a broken search box, and one missing `_redirects` will 404 at the site root on Cloudflare Pages. **Don't skip `components/mdx/mermaid.tsx` + the `remarkMdxMermaid` plugin in `source.config.ts` + registering `Mermaid` in `mdx-components.tsx`, either** — without all three, ` ```mermaid ` code blocks (used throughout the writer skills' diagrams) render as plain unstyled code instead of an actual diagram. This is a real bug this skill has shipped before — double-check all three pieces are present before considering scaffolding done.
 
 ### 5. Generate the content tree with placeholders
-For every folder in the plan from step 2:
-- Add a `meta.json` (title + page ordering — see reference for exact schema).
-- Add an `index.mdx` (or a same-named `.mdx`) **category landing page** styled like the reference screenshot's "trang khung" pattern: frontmatter title/description, a short intro sentence stating this is a placeholder page for the group, a "## Phạm vi dự kiến" (or "## Expected scope" in English) section, and a "## Các bài trong nhóm" (or "## Pages in this group") bullet list linking to each child page with a one-line description of what that page will cover. Include the manual mục lục convention from `fumadocs-technical-writer` here too, for consistency.
+For every category folder in the plan from step 2:
+- Add a `meta.json` (`title` + `pages` listing the actual child lesson slugs — see reference for exact schema).
+- **Do not create an `index.md` / `index.mdx` category landing page in every folder by default.** Only add a per-category `index.mdx` overview page if the user explicitly requests one.
 
 For every leaf/detail page in the plan:
 - Frontmatter with `title`/`description`.
